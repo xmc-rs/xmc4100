@@ -21,6 +21,9 @@ jobs:
         with:
             toolchain: ${{ matrix.rust-channel }}
             target: ${{ matrix.rust-target }}
+            # v2 defaults build-warnings to deny. Nightly Cargo warns on
+            # manifest lints that stable does not, so keep those as warnings.
+            build-warnings: ${{ matrix.rust-channel == 'nightly' && 'warn' || 'deny' }}
       - name: Cargo Check
         run: cargo check --target ${{ matrix.rust-target }}
       - name: Cargo Build
