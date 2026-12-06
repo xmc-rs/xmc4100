@@ -112,14 +112,14 @@ where
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 #[repr(u8)]
 pub enum MODE_A {
-    #[doc = "0: External Crystal Mode and External Input Clock Mode. The oscillator Power-Saving Mode is not entered."]
-    VALUE1 = 0,
-    #[doc = "1: OSC is disabled. The oscillator Power-Saving Mode is not entered."]
-    VALUE2 = 1,
-    #[doc = "2: External Input Clock Mode and the oscillator Power-Saving Mode is entered"]
-    VALUE3 = 2,
-    #[doc = "3: OSC is disabled. The oscillator Power-Saving Mode is entered."]
-    VALUE4 = 3,
+    #[doc = "0: External crystal mode and external input clock mode"]
+    EXTERNAL_CRYSTAL = 0,
+    #[doc = "1: Oscillator disabled, power-saving mode not entered"]
+    OSCILLATOR_DISABLED = 1,
+    #[doc = "2: External input clock mode and oscillator power-saving mode"]
+    EXTERNAL_CLOCK = 2,
+    #[doc = "3: Oscillator disabled and power-saving mode entered"]
+    OSCILLATOR_POWER_SAVE = 3,
 }
 impl From<MODE_A> for u8 {
     #[inline(always)]
@@ -138,32 +138,32 @@ impl MODE_R {
     #[inline(always)]
     pub const fn variant(&self) -> MODE_A {
         match self.bits {
-            0 => MODE_A::VALUE1,
-            1 => MODE_A::VALUE2,
-            2 => MODE_A::VALUE3,
-            3 => MODE_A::VALUE4,
+            0 => MODE_A::EXTERNAL_CRYSTAL,
+            1 => MODE_A::OSCILLATOR_DISABLED,
+            2 => MODE_A::EXTERNAL_CLOCK,
+            3 => MODE_A::OSCILLATOR_POWER_SAVE,
             _ => unreachable!(),
         }
     }
-    #[doc = "External Crystal Mode and External Input Clock Mode. The oscillator Power-Saving Mode is not entered."]
+    #[doc = "External crystal mode and external input clock mode"]
     #[inline(always)]
-    pub fn is_value1(&self) -> bool {
-        *self == MODE_A::VALUE1
+    pub fn is_external_crystal(&self) -> bool {
+        *self == MODE_A::EXTERNAL_CRYSTAL
     }
-    #[doc = "OSC is disabled. The oscillator Power-Saving Mode is not entered."]
+    #[doc = "Oscillator disabled, power-saving mode not entered"]
     #[inline(always)]
-    pub fn is_value2(&self) -> bool {
-        *self == MODE_A::VALUE2
+    pub fn is_oscillator_disabled(&self) -> bool {
+        *self == MODE_A::OSCILLATOR_DISABLED
     }
-    #[doc = "External Input Clock Mode and the oscillator Power-Saving Mode is entered"]
+    #[doc = "External input clock mode and oscillator power-saving mode"]
     #[inline(always)]
-    pub fn is_value3(&self) -> bool {
-        *self == MODE_A::VALUE3
+    pub fn is_external_clock(&self) -> bool {
+        *self == MODE_A::EXTERNAL_CLOCK
     }
-    #[doc = "OSC is disabled. The oscillator Power-Saving Mode is entered."]
+    #[doc = "Oscillator disabled and power-saving mode entered"]
     #[inline(always)]
-    pub fn is_value4(&self) -> bool {
-        *self == MODE_A::VALUE4
+    pub fn is_oscillator_power_save(&self) -> bool {
+        *self == MODE_A::OSCILLATOR_POWER_SAVE
     }
 }
 #[doc = "Field `MODE` writer - Oscillator Mode"]
@@ -173,25 +173,25 @@ where
     REG: crate::Writable + crate::RegisterSpec,
     REG::Ux: From<u8>,
 {
-    #[doc = "External Crystal Mode and External Input Clock Mode. The oscillator Power-Saving Mode is not entered."]
+    #[doc = "External crystal mode and external input clock mode"]
     #[inline(always)]
-    pub fn value1(self) -> &'a mut crate::W<REG> {
-        self.variant(MODE_A::VALUE1)
+    pub fn external_crystal(self) -> &'a mut crate::W<REG> {
+        self.variant(MODE_A::EXTERNAL_CRYSTAL)
     }
-    #[doc = "OSC is disabled. The oscillator Power-Saving Mode is not entered."]
+    #[doc = "Oscillator disabled, power-saving mode not entered"]
     #[inline(always)]
-    pub fn value2(self) -> &'a mut crate::W<REG> {
-        self.variant(MODE_A::VALUE2)
+    pub fn oscillator_disabled(self) -> &'a mut crate::W<REG> {
+        self.variant(MODE_A::OSCILLATOR_DISABLED)
     }
-    #[doc = "External Input Clock Mode and the oscillator Power-Saving Mode is entered"]
+    #[doc = "External input clock mode and oscillator power-saving mode"]
     #[inline(always)]
-    pub fn value3(self) -> &'a mut crate::W<REG> {
-        self.variant(MODE_A::VALUE3)
+    pub fn external_clock(self) -> &'a mut crate::W<REG> {
+        self.variant(MODE_A::EXTERNAL_CLOCK)
     }
-    #[doc = "OSC is disabled. The oscillator Power-Saving Mode is entered."]
+    #[doc = "Oscillator disabled and power-saving mode entered"]
     #[inline(always)]
-    pub fn value4(self) -> &'a mut crate::W<REG> {
-        self.variant(MODE_A::VALUE4)
+    pub fn oscillator_power_save(self) -> &'a mut crate::W<REG> {
+        self.variant(MODE_A::OSCILLATOR_POWER_SAVE)
     }
 }
 #[doc = "Field `OSCVAL` reader - OSC Frequency Value"]

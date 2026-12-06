@@ -5,10 +5,10 @@ pub type W = crate::W<PBCLKCR_SPEC>;
 #[doc = "PB Clock Divider Enable\n\nValue on reset: 0"]
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum PBDIV_A {
-    #[doc = "0: fPERIPH = fCPU"]
-    VALUE1 = 0,
-    #[doc = "1: fPERIPH = fCPU / 2"]
-    VALUE2 = 1,
+    #[doc = "0: fPERIPH equals fCPU"]
+    DIV1 = 0,
+    #[doc = "1: fPERIPH equals fCPU divided by 2"]
+    DIV2 = 1,
 }
 impl From<PBDIV_A> for bool {
     #[inline(always)]
@@ -23,19 +23,19 @@ impl PBDIV_R {
     #[inline(always)]
     pub const fn variant(&self) -> PBDIV_A {
         match self.bits {
-            false => PBDIV_A::VALUE1,
-            true => PBDIV_A::VALUE2,
+            false => PBDIV_A::DIV1,
+            true => PBDIV_A::DIV2,
         }
     }
-    #[doc = "fPERIPH = fCPU"]
+    #[doc = "fPERIPH equals fCPU"]
     #[inline(always)]
-    pub fn is_value1(&self) -> bool {
-        *self == PBDIV_A::VALUE1
+    pub fn is_div1(&self) -> bool {
+        *self == PBDIV_A::DIV1
     }
-    #[doc = "fPERIPH = fCPU / 2"]
+    #[doc = "fPERIPH equals fCPU divided by 2"]
     #[inline(always)]
-    pub fn is_value2(&self) -> bool {
-        *self == PBDIV_A::VALUE2
+    pub fn is_div2(&self) -> bool {
+        *self == PBDIV_A::DIV2
     }
 }
 #[doc = "Field `PBDIV` writer - PB Clock Divider Enable"]
@@ -44,15 +44,15 @@ impl<'a, REG> PBDIV_W<'a, REG>
 where
     REG: crate::Writable + crate::RegisterSpec,
 {
-    #[doc = "fPERIPH = fCPU"]
+    #[doc = "fPERIPH equals fCPU"]
     #[inline(always)]
-    pub fn value1(self) -> &'a mut crate::W<REG> {
-        self.variant(PBDIV_A::VALUE1)
+    pub fn div1(self) -> &'a mut crate::W<REG> {
+        self.variant(PBDIV_A::DIV1)
     }
-    #[doc = "fPERIPH = fCPU / 2"]
+    #[doc = "fPERIPH equals fCPU divided by 2"]
     #[inline(always)]
-    pub fn value2(self) -> &'a mut crate::W<REG> {
-        self.variant(PBDIV_A::VALUE2)
+    pub fn div2(self) -> &'a mut crate::W<REG> {
+        self.variant(PBDIV_A::DIV2)
     }
 }
 impl R {

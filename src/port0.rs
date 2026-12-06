@@ -4,17 +4,14 @@ pub struct RegisterBlock {
     out: OUT,
     omr: OMR,
     _reserved2: [u8; 0x08],
-    iocr0: IOCR0,
-    iocr4: IOCR4,
-    iocr8: IOCR8,
-    _reserved5: [u8; 0x08],
+    iocr: [IOCR; 3],
+    _reserved3: [u8; 0x08],
     in_: IN,
-    _reserved6: [u8; 0x18],
-    pdr0: PDR0,
-    pdr1: PDR1,
-    _reserved8: [u8; 0x18],
+    _reserved4: [u8; 0x18],
+    pdr: [PDR; 2],
+    _reserved5: [u8; 0x18],
     pdisc: PDISC,
-    _reserved9: [u8; 0x0c],
+    _reserved6: [u8; 0x0c],
     pps: PPS,
     hwsel: HWSEL,
 }
@@ -29,35 +26,32 @@ impl RegisterBlock {
     pub const fn omr(&self) -> &OMR {
         &self.omr
     }
-    #[doc = "0x10 - Port 0 Input/Output Control Register 0"]
+    #[doc = "0x10..0x1c - Input/output control"]
     #[inline(always)]
-    pub const fn iocr0(&self) -> &IOCR0 {
-        &self.iocr0
+    pub const fn iocr(&self, n: usize) -> &IOCR {
+        &self.iocr[n]
     }
-    #[doc = "0x14 - Port 0 Input/Output Control Register 4"]
+    #[doc = "Iterator for array of:"]
+    #[doc = "0x10..0x1c - Input/output control"]
     #[inline(always)]
-    pub const fn iocr4(&self) -> &IOCR4 {
-        &self.iocr4
-    }
-    #[doc = "0x18 - Port 0 Input/Output Control Register 8"]
-    #[inline(always)]
-    pub const fn iocr8(&self) -> &IOCR8 {
-        &self.iocr8
+    pub fn iocr_iter(&self) -> impl Iterator<Item = &IOCR> {
+        self.iocr.iter()
     }
     #[doc = "0x24 - Port 0 Input Register"]
     #[inline(always)]
     pub const fn in_(&self) -> &IN {
         &self.in_
     }
-    #[doc = "0x40 - Port 0 Pad Driver Mode 0 Register"]
+    #[doc = "0x40..0x48 - Pad driver mode"]
     #[inline(always)]
-    pub const fn pdr0(&self) -> &PDR0 {
-        &self.pdr0
+    pub const fn pdr(&self, n: usize) -> &PDR {
+        &self.pdr[n]
     }
-    #[doc = "0x44 - Port 0 Pad Driver Mode 1 Register"]
+    #[doc = "Iterator for array of:"]
+    #[doc = "0x40..0x48 - Pad driver mode"]
     #[inline(always)]
-    pub const fn pdr1(&self) -> &PDR1 {
-        &self.pdr1
+    pub fn pdr_iter(&self) -> impl Iterator<Item = &PDR> {
+        self.pdr.iter()
     }
     #[doc = "0x60 - Port 0 Pin Function Decision Control Register"]
     #[inline(always)]
@@ -83,30 +77,18 @@ pub mod out;
 pub type OMR = crate::Reg<omr::OMR_SPEC>;
 #[doc = "Port 0 Output Modification Register"]
 pub mod omr;
-#[doc = "IOCR0 (rw) register accessor: Port 0 Input/Output Control Register 0\n\nYou can [`read`](crate::Reg::read) this register and get [`iocr0::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`iocr0::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@iocr0`] module"]
-pub type IOCR0 = crate::Reg<iocr0::IOCR0_SPEC>;
-#[doc = "Port 0 Input/Output Control Register 0"]
-pub mod iocr0;
-#[doc = "IOCR4 (rw) register accessor: Port 0 Input/Output Control Register 4\n\nYou can [`read`](crate::Reg::read) this register and get [`iocr4::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`iocr4::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@iocr4`] module"]
-pub type IOCR4 = crate::Reg<iocr4::IOCR4_SPEC>;
-#[doc = "Port 0 Input/Output Control Register 4"]
-pub mod iocr4;
-#[doc = "IOCR8 (rw) register accessor: Port 0 Input/Output Control Register 8\n\nYou can [`read`](crate::Reg::read) this register and get [`iocr8::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`iocr8::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@iocr8`] module"]
-pub type IOCR8 = crate::Reg<iocr8::IOCR8_SPEC>;
-#[doc = "Port 0 Input/Output Control Register 8"]
-pub mod iocr8;
+#[doc = "IOCR (rw) register accessor: Input/output control\n\nYou can [`read`](crate::Reg::read) this register and get [`iocr::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`iocr::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@iocr`] module"]
+pub type IOCR = crate::Reg<iocr::IOCR_SPEC>;
+#[doc = "Input/output control"]
+pub mod iocr;
 #[doc = "IN (r) register accessor: Port 0 Input Register\n\nYou can [`read`](crate::Reg::read) this register and get [`in_::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@in_`] module"]
 pub type IN = crate::Reg<in_::IN_SPEC>;
 #[doc = "Port 0 Input Register"]
 pub mod in_;
-#[doc = "PDR0 (rw) register accessor: Port 0 Pad Driver Mode 0 Register\n\nYou can [`read`](crate::Reg::read) this register and get [`pdr0::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`pdr0::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@pdr0`] module"]
-pub type PDR0 = crate::Reg<pdr0::PDR0_SPEC>;
-#[doc = "Port 0 Pad Driver Mode 0 Register"]
-pub mod pdr0;
-#[doc = "PDR1 (rw) register accessor: Port 0 Pad Driver Mode 1 Register\n\nYou can [`read`](crate::Reg::read) this register and get [`pdr1::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`pdr1::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@pdr1`] module"]
-pub type PDR1 = crate::Reg<pdr1::PDR1_SPEC>;
-#[doc = "Port 0 Pad Driver Mode 1 Register"]
-pub mod pdr1;
+#[doc = "PDR (rw) register accessor: Pad driver mode\n\nYou can [`read`](crate::Reg::read) this register and get [`pdr::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`pdr::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@pdr`] module"]
+pub type PDR = crate::Reg<pdr::PDR_SPEC>;
+#[doc = "Pad driver mode"]
+pub mod pdr;
 #[doc = "PDISC (r) register accessor: Port 0 Pin Function Decision Control Register\n\nYou can [`read`](crate::Reg::read) this register and get [`pdisc::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@pdisc`] module"]
 pub type PDISC = crate::Reg<pdisc::PDISC_SPEC>;
 #[doc = "Port 0 Pin Function Decision Control Register"]

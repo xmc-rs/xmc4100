@@ -405,59 +405,49 @@ impl core::fmt::Debug for GPDMA0_CH1 {
 #[doc = "General Purpose DMA Unit 0"]
 pub use self::gpdma0_ch0 as gpdma0_ch1;
 #[doc = "General Purpose DMA Unit 0"]
-pub type GPDMA0_CH2 = crate::Periph<gpdma0_ch2::RegisterBlock, 0x5001_40b0>;
+pub type GPDMA0_CH2 = crate::Periph<gpdma0_ch::RegisterBlock, 0x5001_40b0>;
 impl core::fmt::Debug for GPDMA0_CH2 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("GPDMA0_CH2").finish()
+        f.debug_struct("GPDMA0_CH").finish()
     }
 }
 #[doc = "General Purpose DMA Unit 0"]
-pub mod gpdma0_ch2;
-#[doc = "General Purpose DMA Unit 0"]
-pub type GPDMA0_CH3 = crate::Periph<gpdma0_ch2::RegisterBlock, 0x5001_4108>;
+pub type GPDMA0_CH3 = crate::Periph<gpdma0_ch::RegisterBlock, 0x5001_4108>;
 impl core::fmt::Debug for GPDMA0_CH3 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("GPDMA0_CH3").finish()
+        f.debug_struct("GPDMA0_CH").finish()
     }
 }
 #[doc = "General Purpose DMA Unit 0"]
-pub use self::gpdma0_ch2 as gpdma0_ch3;
-#[doc = "General Purpose DMA Unit 0"]
-pub type GPDMA0_CH4 = crate::Periph<gpdma0_ch2::RegisterBlock, 0x5001_4160>;
+pub type GPDMA0_CH4 = crate::Periph<gpdma0_ch::RegisterBlock, 0x5001_4160>;
 impl core::fmt::Debug for GPDMA0_CH4 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("GPDMA0_CH4").finish()
+        f.debug_struct("GPDMA0_CH").finish()
     }
 }
 #[doc = "General Purpose DMA Unit 0"]
-pub use self::gpdma0_ch2 as gpdma0_ch4;
-#[doc = "General Purpose DMA Unit 0"]
-pub type GPDMA0_CH5 = crate::Periph<gpdma0_ch2::RegisterBlock, 0x5001_41b8>;
+pub type GPDMA0_CH5 = crate::Periph<gpdma0_ch::RegisterBlock, 0x5001_41b8>;
 impl core::fmt::Debug for GPDMA0_CH5 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("GPDMA0_CH5").finish()
+        f.debug_struct("GPDMA0_CH").finish()
     }
 }
 #[doc = "General Purpose DMA Unit 0"]
-pub use self::gpdma0_ch2 as gpdma0_ch5;
-#[doc = "General Purpose DMA Unit 0"]
-pub type GPDMA0_CH6 = crate::Periph<gpdma0_ch2::RegisterBlock, 0x5001_4210>;
+pub type GPDMA0_CH6 = crate::Periph<gpdma0_ch::RegisterBlock, 0x5001_4210>;
 impl core::fmt::Debug for GPDMA0_CH6 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("GPDMA0_CH6").finish()
+        f.debug_struct("GPDMA0_CH").finish()
     }
 }
 #[doc = "General Purpose DMA Unit 0"]
-pub use self::gpdma0_ch2 as gpdma0_ch6;
-#[doc = "General Purpose DMA Unit 0"]
-pub type GPDMA0_CH7 = crate::Periph<gpdma0_ch2::RegisterBlock, 0x5001_4268>;
+pub type GPDMA0_CH7 = crate::Periph<gpdma0_ch::RegisterBlock, 0x5001_4268>;
 impl core::fmt::Debug for GPDMA0_CH7 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("GPDMA0_CH7").finish()
+        f.debug_struct("GPDMA0_CH").finish()
     }
 }
 #[doc = "General Purpose DMA Unit 0"]
-pub use self::gpdma0_ch2 as gpdma0_ch7;
+pub mod gpdma0_ch;
 #[doc = "Flexible CRC Engine"]
 pub type FCE = crate::Periph<fce::RegisterBlock, 0x5002_0000>;
 impl core::fmt::Debug for FCE {
@@ -468,41 +458,35 @@ impl core::fmt::Debug for FCE {
 #[doc = "Flexible CRC Engine"]
 pub mod fce;
 #[doc = "Flexible CRC Engine"]
-pub type FCE_KE0 = crate::Periph<fce_ke0::RegisterBlock, 0x5002_0020>;
+pub type FCE_KE0 = crate::Periph<fce_ke::RegisterBlock, 0x5002_0020>;
 impl core::fmt::Debug for FCE_KE0 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("FCE_KE0").finish()
+        f.debug_struct("FCE_KE").finish()
     }
 }
 #[doc = "Flexible CRC Engine"]
-pub mod fce_ke0;
-#[doc = "Flexible CRC Engine"]
-pub type FCE_KE1 = crate::Periph<fce_ke0::RegisterBlock, 0x5002_0040>;
+pub type FCE_KE1 = crate::Periph<fce_ke::RegisterBlock, 0x5002_0040>;
 impl core::fmt::Debug for FCE_KE1 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("FCE_KE1").finish()
+        f.debug_struct("FCE_KE").finish()
     }
 }
 #[doc = "Flexible CRC Engine"]
-pub use self::fce_ke0 as fce_ke1;
-#[doc = "Flexible CRC Engine"]
-pub type FCE_KE2 = crate::Periph<fce_ke0::RegisterBlock, 0x5002_0060>;
+pub type FCE_KE2 = crate::Periph<fce_ke::RegisterBlock, 0x5002_0060>;
 impl core::fmt::Debug for FCE_KE2 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("FCE_KE2").finish()
+        f.debug_struct("FCE_KE").finish()
     }
 }
 #[doc = "Flexible CRC Engine"]
-pub use self::fce_ke0 as fce_ke2;
-#[doc = "Flexible CRC Engine"]
-pub type FCE_KE3 = crate::Periph<fce_ke0::RegisterBlock, 0x5002_0080>;
+pub type FCE_KE3 = crate::Periph<fce_ke::RegisterBlock, 0x5002_0080>;
 impl core::fmt::Debug for FCE_KE3 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("FCE_KE3").finish()
+        f.debug_struct("FCE_KE").finish()
     }
 }
 #[doc = "Flexible CRC Engine"]
-pub use self::fce_ke0 as fce_ke3;
+pub mod fce_ke;
 #[doc = "Peripheral Bridge AHB 0"]
 pub type PBA0 = crate::Periph<pba0::RegisterBlock, 0x4000_0000>;
 impl core::fmt::Debug for PBA0 {
@@ -684,59 +668,49 @@ impl core::fmt::Debug for USB0_EP0 {
 #[doc = "Universal Serial Bus"]
 pub mod usb0_ep0;
 #[doc = "Universal Serial Bus"]
-pub type USB0_EP1 = crate::Periph<usb0_ep1::RegisterBlock, 0x5004_0920>;
+pub type USB0_EP1 = crate::Periph<usb0_ep::RegisterBlock, 0x5004_0920>;
 impl core::fmt::Debug for USB0_EP1 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("USB0_EP1").finish()
+        f.debug_struct("USB0_EP").finish()
     }
 }
 #[doc = "Universal Serial Bus"]
-pub mod usb0_ep1;
-#[doc = "Universal Serial Bus"]
-pub type USB0_EP2 = crate::Periph<usb0_ep1::RegisterBlock, 0x5004_0940>;
+pub type USB0_EP2 = crate::Periph<usb0_ep::RegisterBlock, 0x5004_0940>;
 impl core::fmt::Debug for USB0_EP2 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("USB0_EP2").finish()
+        f.debug_struct("USB0_EP").finish()
     }
 }
 #[doc = "Universal Serial Bus"]
-pub use self::usb0_ep1 as usb0_ep2;
-#[doc = "Universal Serial Bus"]
-pub type USB0_EP3 = crate::Periph<usb0_ep1::RegisterBlock, 0x5004_0960>;
+pub type USB0_EP3 = crate::Periph<usb0_ep::RegisterBlock, 0x5004_0960>;
 impl core::fmt::Debug for USB0_EP3 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("USB0_EP3").finish()
+        f.debug_struct("USB0_EP").finish()
     }
 }
 #[doc = "Universal Serial Bus"]
-pub use self::usb0_ep1 as usb0_ep3;
-#[doc = "Universal Serial Bus"]
-pub type USB0_EP4 = crate::Periph<usb0_ep1::RegisterBlock, 0x5004_0980>;
+pub type USB0_EP4 = crate::Periph<usb0_ep::RegisterBlock, 0x5004_0980>;
 impl core::fmt::Debug for USB0_EP4 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("USB0_EP4").finish()
+        f.debug_struct("USB0_EP").finish()
     }
 }
 #[doc = "Universal Serial Bus"]
-pub use self::usb0_ep1 as usb0_ep4;
-#[doc = "Universal Serial Bus"]
-pub type USB0_EP5 = crate::Periph<usb0_ep1::RegisterBlock, 0x5004_09a0>;
+pub type USB0_EP5 = crate::Periph<usb0_ep::RegisterBlock, 0x5004_09a0>;
 impl core::fmt::Debug for USB0_EP5 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("USB0_EP5").finish()
+        f.debug_struct("USB0_EP").finish()
     }
 }
 #[doc = "Universal Serial Bus"]
-pub use self::usb0_ep1 as usb0_ep5;
-#[doc = "Universal Serial Bus"]
-pub type USB0_EP6 = crate::Periph<usb0_ep1::RegisterBlock, 0x5004_09c0>;
+pub type USB0_EP6 = crate::Periph<usb0_ep::RegisterBlock, 0x5004_09c0>;
 impl core::fmt::Debug for USB0_EP6 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("USB0_EP6").finish()
+        f.debug_struct("USB0_EP").finish()
     }
 }
 #[doc = "Universal Serial Bus"]
-pub use self::usb0_ep1 as usb0_ep6;
+pub mod usb0_ep;
 #[doc = "Universal Serial Interface Controller 0"]
 pub type USIC0 = crate::Periph<usic0::RegisterBlock, 0x4003_0008>;
 impl core::fmt::Debug for USIC0 {
@@ -756,41 +730,37 @@ impl core::fmt::Debug for USIC1 {
 #[doc = "Universal Serial Interface Controller 1"]
 pub use self::usic0 as usic1;
 #[doc = "Universal Serial Interface Controller 0"]
-pub type USIC0_CH0 = crate::Periph<usic0_ch0::RegisterBlock, 0x4003_0000>;
+pub type USIC0_CH0 = crate::Periph<usic0_ch::RegisterBlock, 0x4003_0000>;
 impl core::fmt::Debug for USIC0_CH0 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("USIC0_CH0").finish()
+        f.debug_struct("USIC0_CH").finish()
     }
 }
 #[doc = "Universal Serial Interface Controller 0"]
-pub mod usic0_ch0;
-#[doc = "Universal Serial Interface Controller 0"]
-pub type USIC0_CH1 = crate::Periph<usic0_ch0::RegisterBlock, 0x4003_0200>;
+pub type USIC0_CH1 = crate::Periph<usic0_ch::RegisterBlock, 0x4003_0200>;
 impl core::fmt::Debug for USIC0_CH1 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("USIC0_CH1").finish()
+        f.debug_struct("USIC0_CH").finish()
     }
 }
 #[doc = "Universal Serial Interface Controller 0"]
-pub use self::usic0_ch0 as usic0_ch1;
-#[doc = "Universal Serial Interface Controller 1"]
-pub type USIC1_CH0 = crate::Periph<usic0_ch0::RegisterBlock, 0x4802_0000>;
+pub mod usic0_ch;
+#[doc = "Universal Serial Interface Controller 0"]
+pub type USIC1_CH0 = crate::Periph<usic1_ch::RegisterBlock, 0x4802_0000>;
 impl core::fmt::Debug for USIC1_CH0 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("USIC1_CH0").finish()
+        f.debug_struct("USIC1_CH").finish()
     }
 }
-#[doc = "Universal Serial Interface Controller 1"]
-pub use self::usic0_ch0 as usic1_ch0;
-#[doc = "Universal Serial Interface Controller 1"]
-pub type USIC1_CH1 = crate::Periph<usic0_ch0::RegisterBlock, 0x4802_0200>;
+#[doc = "Universal Serial Interface Controller 0"]
+pub type USIC1_CH1 = crate::Periph<usic1_ch::RegisterBlock, 0x4802_0200>;
 impl core::fmt::Debug for USIC1_CH1 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("USIC1_CH1").finish()
+        f.debug_struct("USIC1_CH").finish()
     }
 }
-#[doc = "Universal Serial Interface Controller 1"]
-pub use self::usic0_ch0 as usic1_ch1;
+#[doc = "Universal Serial Interface Controller 0"]
+pub mod usic1_ch;
 #[doc = "Controller Area Networks"]
 pub type CAN = crate::Periph<can::RegisterBlock, 0x4801_4000>;
 impl core::fmt::Debug for CAN {
@@ -819,581 +789,455 @@ impl core::fmt::Debug for CAN_NODE1 {
 #[doc = "Controller Area Networks"]
 pub use self::can_node0 as can_node1;
 #[doc = "Controller Area Networks"]
-pub type CAN_MO0 = crate::Periph<can_mo0::RegisterBlock, 0x4801_5000>;
+pub type CAN_MO0 = crate::Periph<can_mo::RegisterBlock, 0x4801_5000>;
 impl core::fmt::Debug for CAN_MO0 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO0").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub mod can_mo0;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO1 = crate::Periph<can_mo0::RegisterBlock, 0x4801_5020>;
+pub type CAN_MO1 = crate::Periph<can_mo::RegisterBlock, 0x4801_5020>;
 impl core::fmt::Debug for CAN_MO1 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO1").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo1;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO2 = crate::Periph<can_mo0::RegisterBlock, 0x4801_5040>;
+pub type CAN_MO2 = crate::Periph<can_mo::RegisterBlock, 0x4801_5040>;
 impl core::fmt::Debug for CAN_MO2 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO2").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo2;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO3 = crate::Periph<can_mo0::RegisterBlock, 0x4801_5060>;
+pub type CAN_MO3 = crate::Periph<can_mo::RegisterBlock, 0x4801_5060>;
 impl core::fmt::Debug for CAN_MO3 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO3").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo3;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO4 = crate::Periph<can_mo0::RegisterBlock, 0x4801_5080>;
+pub type CAN_MO4 = crate::Periph<can_mo::RegisterBlock, 0x4801_5080>;
 impl core::fmt::Debug for CAN_MO4 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO4").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo4;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO5 = crate::Periph<can_mo0::RegisterBlock, 0x4801_50a0>;
+pub type CAN_MO5 = crate::Periph<can_mo::RegisterBlock, 0x4801_50a0>;
 impl core::fmt::Debug for CAN_MO5 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO5").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo5;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO6 = crate::Periph<can_mo0::RegisterBlock, 0x4801_50c0>;
+pub type CAN_MO6 = crate::Periph<can_mo::RegisterBlock, 0x4801_50c0>;
 impl core::fmt::Debug for CAN_MO6 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO6").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo6;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO7 = crate::Periph<can_mo0::RegisterBlock, 0x4801_50e0>;
+pub type CAN_MO7 = crate::Periph<can_mo::RegisterBlock, 0x4801_50e0>;
 impl core::fmt::Debug for CAN_MO7 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO7").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo7;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO8 = crate::Periph<can_mo0::RegisterBlock, 0x4801_5100>;
+pub type CAN_MO8 = crate::Periph<can_mo::RegisterBlock, 0x4801_5100>;
 impl core::fmt::Debug for CAN_MO8 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO8").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo8;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO9 = crate::Periph<can_mo0::RegisterBlock, 0x4801_5120>;
+pub type CAN_MO9 = crate::Periph<can_mo::RegisterBlock, 0x4801_5120>;
 impl core::fmt::Debug for CAN_MO9 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO9").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo9;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO10 = crate::Periph<can_mo0::RegisterBlock, 0x4801_5140>;
+pub type CAN_MO10 = crate::Periph<can_mo::RegisterBlock, 0x4801_5140>;
 impl core::fmt::Debug for CAN_MO10 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO10").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo10;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO11 = crate::Periph<can_mo0::RegisterBlock, 0x4801_5160>;
+pub type CAN_MO11 = crate::Periph<can_mo::RegisterBlock, 0x4801_5160>;
 impl core::fmt::Debug for CAN_MO11 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO11").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo11;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO12 = crate::Periph<can_mo0::RegisterBlock, 0x4801_5180>;
+pub type CAN_MO12 = crate::Periph<can_mo::RegisterBlock, 0x4801_5180>;
 impl core::fmt::Debug for CAN_MO12 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO12").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo12;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO13 = crate::Periph<can_mo0::RegisterBlock, 0x4801_51a0>;
+pub type CAN_MO13 = crate::Periph<can_mo::RegisterBlock, 0x4801_51a0>;
 impl core::fmt::Debug for CAN_MO13 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO13").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo13;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO14 = crate::Periph<can_mo0::RegisterBlock, 0x4801_51c0>;
+pub type CAN_MO14 = crate::Periph<can_mo::RegisterBlock, 0x4801_51c0>;
 impl core::fmt::Debug for CAN_MO14 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO14").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo14;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO15 = crate::Periph<can_mo0::RegisterBlock, 0x4801_51e0>;
+pub type CAN_MO15 = crate::Periph<can_mo::RegisterBlock, 0x4801_51e0>;
 impl core::fmt::Debug for CAN_MO15 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO15").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo15;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO16 = crate::Periph<can_mo0::RegisterBlock, 0x4801_5200>;
+pub type CAN_MO16 = crate::Periph<can_mo::RegisterBlock, 0x4801_5200>;
 impl core::fmt::Debug for CAN_MO16 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO16").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo16;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO17 = crate::Periph<can_mo0::RegisterBlock, 0x4801_5220>;
+pub type CAN_MO17 = crate::Periph<can_mo::RegisterBlock, 0x4801_5220>;
 impl core::fmt::Debug for CAN_MO17 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO17").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo17;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO18 = crate::Periph<can_mo0::RegisterBlock, 0x4801_5240>;
+pub type CAN_MO18 = crate::Periph<can_mo::RegisterBlock, 0x4801_5240>;
 impl core::fmt::Debug for CAN_MO18 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO18").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo18;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO19 = crate::Periph<can_mo0::RegisterBlock, 0x4801_5260>;
+pub type CAN_MO19 = crate::Periph<can_mo::RegisterBlock, 0x4801_5260>;
 impl core::fmt::Debug for CAN_MO19 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO19").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo19;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO20 = crate::Periph<can_mo0::RegisterBlock, 0x4801_5280>;
+pub type CAN_MO20 = crate::Periph<can_mo::RegisterBlock, 0x4801_5280>;
 impl core::fmt::Debug for CAN_MO20 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO20").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo20;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO21 = crate::Periph<can_mo0::RegisterBlock, 0x4801_52a0>;
+pub type CAN_MO21 = crate::Periph<can_mo::RegisterBlock, 0x4801_52a0>;
 impl core::fmt::Debug for CAN_MO21 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO21").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo21;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO22 = crate::Periph<can_mo0::RegisterBlock, 0x4801_52c0>;
+pub type CAN_MO22 = crate::Periph<can_mo::RegisterBlock, 0x4801_52c0>;
 impl core::fmt::Debug for CAN_MO22 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO22").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo22;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO23 = crate::Periph<can_mo0::RegisterBlock, 0x4801_52e0>;
+pub type CAN_MO23 = crate::Periph<can_mo::RegisterBlock, 0x4801_52e0>;
 impl core::fmt::Debug for CAN_MO23 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO23").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo23;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO24 = crate::Periph<can_mo0::RegisterBlock, 0x4801_5300>;
+pub type CAN_MO24 = crate::Periph<can_mo::RegisterBlock, 0x4801_5300>;
 impl core::fmt::Debug for CAN_MO24 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO24").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo24;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO25 = crate::Periph<can_mo0::RegisterBlock, 0x4801_5320>;
+pub type CAN_MO25 = crate::Periph<can_mo::RegisterBlock, 0x4801_5320>;
 impl core::fmt::Debug for CAN_MO25 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO25").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo25;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO26 = crate::Periph<can_mo0::RegisterBlock, 0x4801_5340>;
+pub type CAN_MO26 = crate::Periph<can_mo::RegisterBlock, 0x4801_5340>;
 impl core::fmt::Debug for CAN_MO26 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO26").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo26;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO27 = crate::Periph<can_mo0::RegisterBlock, 0x4801_5360>;
+pub type CAN_MO27 = crate::Periph<can_mo::RegisterBlock, 0x4801_5360>;
 impl core::fmt::Debug for CAN_MO27 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO27").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo27;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO28 = crate::Periph<can_mo0::RegisterBlock, 0x4801_5380>;
+pub type CAN_MO28 = crate::Periph<can_mo::RegisterBlock, 0x4801_5380>;
 impl core::fmt::Debug for CAN_MO28 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO28").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo28;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO29 = crate::Periph<can_mo0::RegisterBlock, 0x4801_53a0>;
+pub type CAN_MO29 = crate::Periph<can_mo::RegisterBlock, 0x4801_53a0>;
 impl core::fmt::Debug for CAN_MO29 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO29").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo29;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO30 = crate::Periph<can_mo0::RegisterBlock, 0x4801_53c0>;
+pub type CAN_MO30 = crate::Periph<can_mo::RegisterBlock, 0x4801_53c0>;
 impl core::fmt::Debug for CAN_MO30 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO30").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo30;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO31 = crate::Periph<can_mo0::RegisterBlock, 0x4801_53e0>;
+pub type CAN_MO31 = crate::Periph<can_mo::RegisterBlock, 0x4801_53e0>;
 impl core::fmt::Debug for CAN_MO31 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO31").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo31;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO32 = crate::Periph<can_mo0::RegisterBlock, 0x4801_5400>;
+pub type CAN_MO32 = crate::Periph<can_mo::RegisterBlock, 0x4801_5400>;
 impl core::fmt::Debug for CAN_MO32 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO32").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo32;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO33 = crate::Periph<can_mo0::RegisterBlock, 0x4801_5420>;
+pub type CAN_MO33 = crate::Periph<can_mo::RegisterBlock, 0x4801_5420>;
 impl core::fmt::Debug for CAN_MO33 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO33").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo33;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO34 = crate::Periph<can_mo0::RegisterBlock, 0x4801_5440>;
+pub type CAN_MO34 = crate::Periph<can_mo::RegisterBlock, 0x4801_5440>;
 impl core::fmt::Debug for CAN_MO34 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO34").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo34;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO35 = crate::Periph<can_mo0::RegisterBlock, 0x4801_5460>;
+pub type CAN_MO35 = crate::Periph<can_mo::RegisterBlock, 0x4801_5460>;
 impl core::fmt::Debug for CAN_MO35 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO35").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo35;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO36 = crate::Periph<can_mo0::RegisterBlock, 0x4801_5480>;
+pub type CAN_MO36 = crate::Periph<can_mo::RegisterBlock, 0x4801_5480>;
 impl core::fmt::Debug for CAN_MO36 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO36").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo36;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO37 = crate::Periph<can_mo0::RegisterBlock, 0x4801_54a0>;
+pub type CAN_MO37 = crate::Periph<can_mo::RegisterBlock, 0x4801_54a0>;
 impl core::fmt::Debug for CAN_MO37 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO37").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo37;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO38 = crate::Periph<can_mo0::RegisterBlock, 0x4801_54c0>;
+pub type CAN_MO38 = crate::Periph<can_mo::RegisterBlock, 0x4801_54c0>;
 impl core::fmt::Debug for CAN_MO38 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO38").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo38;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO39 = crate::Periph<can_mo0::RegisterBlock, 0x4801_54e0>;
+pub type CAN_MO39 = crate::Periph<can_mo::RegisterBlock, 0x4801_54e0>;
 impl core::fmt::Debug for CAN_MO39 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO39").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo39;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO40 = crate::Periph<can_mo0::RegisterBlock, 0x4801_5500>;
+pub type CAN_MO40 = crate::Periph<can_mo::RegisterBlock, 0x4801_5500>;
 impl core::fmt::Debug for CAN_MO40 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO40").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo40;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO41 = crate::Periph<can_mo0::RegisterBlock, 0x4801_5520>;
+pub type CAN_MO41 = crate::Periph<can_mo::RegisterBlock, 0x4801_5520>;
 impl core::fmt::Debug for CAN_MO41 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO41").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo41;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO42 = crate::Periph<can_mo0::RegisterBlock, 0x4801_5540>;
+pub type CAN_MO42 = crate::Periph<can_mo::RegisterBlock, 0x4801_5540>;
 impl core::fmt::Debug for CAN_MO42 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO42").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo42;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO43 = crate::Periph<can_mo0::RegisterBlock, 0x4801_5560>;
+pub type CAN_MO43 = crate::Periph<can_mo::RegisterBlock, 0x4801_5560>;
 impl core::fmt::Debug for CAN_MO43 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO43").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo43;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO44 = crate::Periph<can_mo0::RegisterBlock, 0x4801_5580>;
+pub type CAN_MO44 = crate::Periph<can_mo::RegisterBlock, 0x4801_5580>;
 impl core::fmt::Debug for CAN_MO44 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO44").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo44;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO45 = crate::Periph<can_mo0::RegisterBlock, 0x4801_55a0>;
+pub type CAN_MO45 = crate::Periph<can_mo::RegisterBlock, 0x4801_55a0>;
 impl core::fmt::Debug for CAN_MO45 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO45").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo45;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO46 = crate::Periph<can_mo0::RegisterBlock, 0x4801_55c0>;
+pub type CAN_MO46 = crate::Periph<can_mo::RegisterBlock, 0x4801_55c0>;
 impl core::fmt::Debug for CAN_MO46 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO46").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo46;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO47 = crate::Periph<can_mo0::RegisterBlock, 0x4801_55e0>;
+pub type CAN_MO47 = crate::Periph<can_mo::RegisterBlock, 0x4801_55e0>;
 impl core::fmt::Debug for CAN_MO47 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO47").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo47;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO48 = crate::Periph<can_mo0::RegisterBlock, 0x4801_5600>;
+pub type CAN_MO48 = crate::Periph<can_mo::RegisterBlock, 0x4801_5600>;
 impl core::fmt::Debug for CAN_MO48 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO48").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo48;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO49 = crate::Periph<can_mo0::RegisterBlock, 0x4801_5620>;
+pub type CAN_MO49 = crate::Periph<can_mo::RegisterBlock, 0x4801_5620>;
 impl core::fmt::Debug for CAN_MO49 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO49").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo49;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO50 = crate::Periph<can_mo0::RegisterBlock, 0x4801_5640>;
+pub type CAN_MO50 = crate::Periph<can_mo::RegisterBlock, 0x4801_5640>;
 impl core::fmt::Debug for CAN_MO50 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO50").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo50;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO51 = crate::Periph<can_mo0::RegisterBlock, 0x4801_5660>;
+pub type CAN_MO51 = crate::Periph<can_mo::RegisterBlock, 0x4801_5660>;
 impl core::fmt::Debug for CAN_MO51 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO51").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo51;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO52 = crate::Periph<can_mo0::RegisterBlock, 0x4801_5680>;
+pub type CAN_MO52 = crate::Periph<can_mo::RegisterBlock, 0x4801_5680>;
 impl core::fmt::Debug for CAN_MO52 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO52").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo52;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO53 = crate::Periph<can_mo0::RegisterBlock, 0x4801_56a0>;
+pub type CAN_MO53 = crate::Periph<can_mo::RegisterBlock, 0x4801_56a0>;
 impl core::fmt::Debug for CAN_MO53 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO53").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo53;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO54 = crate::Periph<can_mo0::RegisterBlock, 0x4801_56c0>;
+pub type CAN_MO54 = crate::Periph<can_mo::RegisterBlock, 0x4801_56c0>;
 impl core::fmt::Debug for CAN_MO54 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO54").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo54;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO55 = crate::Periph<can_mo0::RegisterBlock, 0x4801_56e0>;
+pub type CAN_MO55 = crate::Periph<can_mo::RegisterBlock, 0x4801_56e0>;
 impl core::fmt::Debug for CAN_MO55 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO55").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo55;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO56 = crate::Periph<can_mo0::RegisterBlock, 0x4801_5700>;
+pub type CAN_MO56 = crate::Periph<can_mo::RegisterBlock, 0x4801_5700>;
 impl core::fmt::Debug for CAN_MO56 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO56").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo56;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO57 = crate::Periph<can_mo0::RegisterBlock, 0x4801_5720>;
+pub type CAN_MO57 = crate::Periph<can_mo::RegisterBlock, 0x4801_5720>;
 impl core::fmt::Debug for CAN_MO57 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO57").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo57;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO58 = crate::Periph<can_mo0::RegisterBlock, 0x4801_5740>;
+pub type CAN_MO58 = crate::Periph<can_mo::RegisterBlock, 0x4801_5740>;
 impl core::fmt::Debug for CAN_MO58 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO58").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo58;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO59 = crate::Periph<can_mo0::RegisterBlock, 0x4801_5760>;
+pub type CAN_MO59 = crate::Periph<can_mo::RegisterBlock, 0x4801_5760>;
 impl core::fmt::Debug for CAN_MO59 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO59").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo59;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO60 = crate::Periph<can_mo0::RegisterBlock, 0x4801_5780>;
+pub type CAN_MO60 = crate::Periph<can_mo::RegisterBlock, 0x4801_5780>;
 impl core::fmt::Debug for CAN_MO60 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO60").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo60;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO61 = crate::Periph<can_mo0::RegisterBlock, 0x4801_57a0>;
+pub type CAN_MO61 = crate::Periph<can_mo::RegisterBlock, 0x4801_57a0>;
 impl core::fmt::Debug for CAN_MO61 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO61").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo61;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO62 = crate::Periph<can_mo0::RegisterBlock, 0x4801_57c0>;
+pub type CAN_MO62 = crate::Periph<can_mo::RegisterBlock, 0x4801_57c0>;
 impl core::fmt::Debug for CAN_MO62 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO62").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo62;
-#[doc = "Controller Area Networks"]
-pub type CAN_MO63 = crate::Periph<can_mo0::RegisterBlock, 0x4801_57e0>;
+pub type CAN_MO63 = crate::Periph<can_mo::RegisterBlock, 0x4801_57e0>;
 impl core::fmt::Debug for CAN_MO63 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CAN_MO63").finish()
+        f.debug_struct("CAN_MO").finish()
     }
 }
 #[doc = "Controller Area Networks"]
-pub use self::can_mo0 as can_mo63;
+pub mod can_mo;
 #[doc = "Analog to Digital Converter"]
 pub type VADC = crate::Periph<vadc::RegisterBlock, 0x4000_4000>;
 impl core::fmt::Debug for VADC {
@@ -1449,77 +1293,65 @@ impl core::fmt::Debug for CCU41 {
 #[doc = "Capture Compare Unit 4 - Unit 1"]
 pub use self::ccu40 as ccu41;
 #[doc = "Capture Compare Unit 4 - Unit 0"]
-pub type CCU40_CC40 = crate::Periph<ccu40_cc40::RegisterBlock, 0x4000_c100>;
+pub type CCU40_CC40 = crate::Periph<ccu40_cc4::RegisterBlock, 0x4000_c100>;
 impl core::fmt::Debug for CCU40_CC40 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CCU40_CC40").finish()
+        f.debug_struct("CCU40_CC4").finish()
     }
 }
 #[doc = "Capture Compare Unit 4 - Unit 0"]
-pub mod ccu40_cc40;
-#[doc = "Capture Compare Unit 4 - Unit 0"]
-pub type CCU40_CC41 = crate::Periph<ccu40_cc40::RegisterBlock, 0x4000_c200>;
+pub type CCU40_CC41 = crate::Periph<ccu40_cc4::RegisterBlock, 0x4000_c200>;
 impl core::fmt::Debug for CCU40_CC41 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CCU40_CC41").finish()
+        f.debug_struct("CCU40_CC4").finish()
     }
 }
 #[doc = "Capture Compare Unit 4 - Unit 0"]
-pub use self::ccu40_cc40 as ccu40_cc41;
-#[doc = "Capture Compare Unit 4 - Unit 0"]
-pub type CCU40_CC42 = crate::Periph<ccu40_cc40::RegisterBlock, 0x4000_c300>;
+pub type CCU40_CC42 = crate::Periph<ccu40_cc4::RegisterBlock, 0x4000_c300>;
 impl core::fmt::Debug for CCU40_CC42 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CCU40_CC42").finish()
+        f.debug_struct("CCU40_CC4").finish()
     }
 }
 #[doc = "Capture Compare Unit 4 - Unit 0"]
-pub use self::ccu40_cc40 as ccu40_cc42;
-#[doc = "Capture Compare Unit 4 - Unit 0"]
-pub type CCU40_CC43 = crate::Periph<ccu40_cc40::RegisterBlock, 0x4000_c400>;
+pub type CCU40_CC43 = crate::Periph<ccu40_cc4::RegisterBlock, 0x4000_c400>;
 impl core::fmt::Debug for CCU40_CC43 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CCU40_CC43").finish()
+        f.debug_struct("CCU40_CC4").finish()
     }
 }
 #[doc = "Capture Compare Unit 4 - Unit 0"]
-pub use self::ccu40_cc40 as ccu40_cc43;
-#[doc = "Capture Compare Unit 4 - Unit 1"]
-pub type CCU41_CC40 = crate::Periph<ccu40_cc40::RegisterBlock, 0x4001_0100>;
+pub mod ccu40_cc4;
+#[doc = "Capture Compare Unit 4 - Unit 0"]
+pub type CCU41_CC40 = crate::Periph<ccu41_cc4::RegisterBlock, 0x4001_0100>;
 impl core::fmt::Debug for CCU41_CC40 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CCU41_CC40").finish()
+        f.debug_struct("CCU41_CC4").finish()
     }
 }
-#[doc = "Capture Compare Unit 4 - Unit 1"]
-pub use self::ccu40_cc40 as ccu41_cc40;
-#[doc = "Capture Compare Unit 4 - Unit 1"]
-pub type CCU41_CC41 = crate::Periph<ccu40_cc40::RegisterBlock, 0x4001_0200>;
+#[doc = "Capture Compare Unit 4 - Unit 0"]
+pub type CCU41_CC41 = crate::Periph<ccu41_cc4::RegisterBlock, 0x4001_0200>;
 impl core::fmt::Debug for CCU41_CC41 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CCU41_CC41").finish()
+        f.debug_struct("CCU41_CC4").finish()
     }
 }
-#[doc = "Capture Compare Unit 4 - Unit 1"]
-pub use self::ccu40_cc40 as ccu41_cc41;
-#[doc = "Capture Compare Unit 4 - Unit 1"]
-pub type CCU41_CC42 = crate::Periph<ccu40_cc40::RegisterBlock, 0x4001_0300>;
+#[doc = "Capture Compare Unit 4 - Unit 0"]
+pub type CCU41_CC42 = crate::Periph<ccu41_cc4::RegisterBlock, 0x4001_0300>;
 impl core::fmt::Debug for CCU41_CC42 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CCU41_CC42").finish()
+        f.debug_struct("CCU41_CC4").finish()
     }
 }
-#[doc = "Capture Compare Unit 4 - Unit 1"]
-pub use self::ccu40_cc40 as ccu41_cc42;
-#[doc = "Capture Compare Unit 4 - Unit 1"]
-pub type CCU41_CC43 = crate::Periph<ccu40_cc40::RegisterBlock, 0x4001_0400>;
+#[doc = "Capture Compare Unit 4 - Unit 0"]
+pub type CCU41_CC43 = crate::Periph<ccu41_cc4::RegisterBlock, 0x4001_0400>;
 impl core::fmt::Debug for CCU41_CC43 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CCU41_CC43").finish()
+        f.debug_struct("CCU41_CC4").finish()
     }
 }
-#[doc = "Capture Compare Unit 4 - Unit 1"]
-pub use self::ccu40_cc40 as ccu41_cc43;
+#[doc = "Capture Compare Unit 4 - Unit 0"]
+pub mod ccu41_cc4;
 #[doc = "Capture Compare Unit 8 - Unit 0"]
 pub type CCU80 = crate::Periph<ccu80::RegisterBlock, 0x4002_0000>;
 impl core::fmt::Debug for CCU80 {
@@ -1530,41 +1362,35 @@ impl core::fmt::Debug for CCU80 {
 #[doc = "Capture Compare Unit 8 - Unit 0"]
 pub mod ccu80;
 #[doc = "Capture Compare Unit 8 - Unit 0"]
-pub type CCU80_CC80 = crate::Periph<ccu80_cc80::RegisterBlock, 0x4002_0100>;
+pub type CCU80_CC80 = crate::Periph<ccu80_cc8::RegisterBlock, 0x4002_0100>;
 impl core::fmt::Debug for CCU80_CC80 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CCU80_CC80").finish()
+        f.debug_struct("CCU80_CC8").finish()
     }
 }
 #[doc = "Capture Compare Unit 8 - Unit 0"]
-pub mod ccu80_cc80;
-#[doc = "Capture Compare Unit 8 - Unit 0"]
-pub type CCU80_CC81 = crate::Periph<ccu80_cc80::RegisterBlock, 0x4002_0200>;
+pub type CCU80_CC81 = crate::Periph<ccu80_cc8::RegisterBlock, 0x4002_0200>;
 impl core::fmt::Debug for CCU80_CC81 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CCU80_CC81").finish()
+        f.debug_struct("CCU80_CC8").finish()
     }
 }
 #[doc = "Capture Compare Unit 8 - Unit 0"]
-pub use self::ccu80_cc80 as ccu80_cc81;
-#[doc = "Capture Compare Unit 8 - Unit 0"]
-pub type CCU80_CC82 = crate::Periph<ccu80_cc80::RegisterBlock, 0x4002_0300>;
+pub type CCU80_CC82 = crate::Periph<ccu80_cc8::RegisterBlock, 0x4002_0300>;
 impl core::fmt::Debug for CCU80_CC82 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CCU80_CC82").finish()
+        f.debug_struct("CCU80_CC8").finish()
     }
 }
 #[doc = "Capture Compare Unit 8 - Unit 0"]
-pub use self::ccu80_cc80 as ccu80_cc82;
-#[doc = "Capture Compare Unit 8 - Unit 0"]
-pub type CCU80_CC83 = crate::Periph<ccu80_cc80::RegisterBlock, 0x4002_0400>;
+pub type CCU80_CC83 = crate::Periph<ccu80_cc8::RegisterBlock, 0x4002_0400>;
 impl core::fmt::Debug for CCU80_CC83 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("CCU80_CC83").finish()
+        f.debug_struct("CCU80_CC8").finish()
     }
 }
 #[doc = "Capture Compare Unit 8 - Unit 0"]
-pub use self::ccu80_cc80 as ccu80_cc83;
+pub mod ccu80_cc8;
 #[doc = "High Resolution PWM Unit"]
 pub type HRPWM0 = crate::Periph<hrpwm0::RegisterBlock, 0x4002_0900>;
 impl core::fmt::Debug for HRPWM0 {
@@ -1575,68 +1401,58 @@ impl core::fmt::Debug for HRPWM0 {
 #[doc = "High Resolution PWM Unit"]
 pub mod hrpwm0;
 #[doc = "High Resolution PWM Unit"]
-pub type HRPWM0_CSG0 = crate::Periph<hrpwm0_csg0::RegisterBlock, 0x4002_0a00>;
+pub type HRPWM0_CSG0 = crate::Periph<hrpwm0_csg::RegisterBlock, 0x4002_0a00>;
 impl core::fmt::Debug for HRPWM0_CSG0 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("HRPWM0_CSG0").finish()
+        f.debug_struct("HRPWM0_CSG").finish()
     }
 }
 #[doc = "High Resolution PWM Unit"]
-pub mod hrpwm0_csg0;
-#[doc = "High Resolution PWM Unit"]
-pub type HRPWM0_CSG1 = crate::Periph<hrpwm0_csg0::RegisterBlock, 0x4002_0b00>;
+pub type HRPWM0_CSG1 = crate::Periph<hrpwm0_csg::RegisterBlock, 0x4002_0b00>;
 impl core::fmt::Debug for HRPWM0_CSG1 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("HRPWM0_CSG1").finish()
+        f.debug_struct("HRPWM0_CSG").finish()
     }
 }
 #[doc = "High Resolution PWM Unit"]
-pub use self::hrpwm0_csg0 as hrpwm0_csg1;
-#[doc = "High Resolution PWM Unit"]
-pub type HRPWM0_CSG2 = crate::Periph<hrpwm0_csg0::RegisterBlock, 0x4002_0c00>;
+pub type HRPWM0_CSG2 = crate::Periph<hrpwm0_csg::RegisterBlock, 0x4002_0c00>;
 impl core::fmt::Debug for HRPWM0_CSG2 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("HRPWM0_CSG2").finish()
+        f.debug_struct("HRPWM0_CSG").finish()
     }
 }
 #[doc = "High Resolution PWM Unit"]
-pub use self::hrpwm0_csg0 as hrpwm0_csg2;
+pub mod hrpwm0_csg;
 #[doc = "High Resolution PWM Unit"]
-pub type HRPWM0_HRC0 = crate::Periph<hrpwm0_hrc0::RegisterBlock, 0x4002_1300>;
+pub type HRPWM0_HRC0 = crate::Periph<hrpwm0_hrc::RegisterBlock, 0x4002_1300>;
 impl core::fmt::Debug for HRPWM0_HRC0 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("HRPWM0_HRC0").finish()
+        f.debug_struct("HRPWM0_HRC").finish()
     }
 }
 #[doc = "High Resolution PWM Unit"]
-pub mod hrpwm0_hrc0;
-#[doc = "High Resolution PWM Unit"]
-pub type HRPWM0_HRC1 = crate::Periph<hrpwm0_hrc0::RegisterBlock, 0x4002_1400>;
+pub type HRPWM0_HRC1 = crate::Periph<hrpwm0_hrc::RegisterBlock, 0x4002_1400>;
 impl core::fmt::Debug for HRPWM0_HRC1 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("HRPWM0_HRC1").finish()
+        f.debug_struct("HRPWM0_HRC").finish()
     }
 }
 #[doc = "High Resolution PWM Unit"]
-pub use self::hrpwm0_hrc0 as hrpwm0_hrc1;
-#[doc = "High Resolution PWM Unit"]
-pub type HRPWM0_HRC2 = crate::Periph<hrpwm0_hrc0::RegisterBlock, 0x4002_1500>;
+pub type HRPWM0_HRC2 = crate::Periph<hrpwm0_hrc::RegisterBlock, 0x4002_1500>;
 impl core::fmt::Debug for HRPWM0_HRC2 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("HRPWM0_HRC2").finish()
+        f.debug_struct("HRPWM0_HRC").finish()
     }
 }
 #[doc = "High Resolution PWM Unit"]
-pub use self::hrpwm0_hrc0 as hrpwm0_hrc2;
-#[doc = "High Resolution PWM Unit"]
-pub type HRPWM0_HRC3 = crate::Periph<hrpwm0_hrc0::RegisterBlock, 0x4002_1600>;
+pub type HRPWM0_HRC3 = crate::Periph<hrpwm0_hrc::RegisterBlock, 0x4002_1600>;
 impl core::fmt::Debug for HRPWM0_HRC3 {
     fn fmt(&self, f: &mut core::fmt::Formatter) -> core::fmt::Result {
-        f.debug_struct("HRPWM0_HRC3").finish()
+        f.debug_struct("HRPWM0_HRC").finish()
     }
 }
 #[doc = "High Resolution PWM Unit"]
-pub use self::hrpwm0_hrc0 as hrpwm0_hrc3;
+pub mod hrpwm0_hrc;
 #[doc = "Position Interface 0"]
 pub type POSIF0 = crate::Periph<posif0::RegisterBlock, 0x4002_8000>;
 impl core::fmt::Debug for POSIF0 {

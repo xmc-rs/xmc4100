@@ -10,9 +10,9 @@ pub type SYSDIV_W<'a, REG> = crate::FieldWriter<'a, REG, 8>;
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum SYSSEL_A {
     #[doc = "0: fOFI clock"]
-    VALUE1 = 0,
+    OFI = 0,
     #[doc = "1: fPLL clock"]
-    VALUE2 = 1,
+    PLL = 1,
 }
 impl From<SYSSEL_A> for bool {
     #[inline(always)]
@@ -27,19 +27,19 @@ impl SYSSEL_R {
     #[inline(always)]
     pub const fn variant(&self) -> SYSSEL_A {
         match self.bits {
-            false => SYSSEL_A::VALUE1,
-            true => SYSSEL_A::VALUE2,
+            false => SYSSEL_A::OFI,
+            true => SYSSEL_A::PLL,
         }
     }
     #[doc = "fOFI clock"]
     #[inline(always)]
-    pub fn is_value1(&self) -> bool {
-        *self == SYSSEL_A::VALUE1
+    pub fn is_ofi(&self) -> bool {
+        *self == SYSSEL_A::OFI
     }
     #[doc = "fPLL clock"]
     #[inline(always)]
-    pub fn is_value2(&self) -> bool {
-        *self == SYSSEL_A::VALUE2
+    pub fn is_pll(&self) -> bool {
+        *self == SYSSEL_A::PLL
     }
 }
 #[doc = "Field `SYSSEL` writer - System Clock Selection Value"]
@@ -50,13 +50,13 @@ where
 {
     #[doc = "fOFI clock"]
     #[inline(always)]
-    pub fn value1(self) -> &'a mut crate::W<REG> {
-        self.variant(SYSSEL_A::VALUE1)
+    pub fn ofi(self) -> &'a mut crate::W<REG> {
+        self.variant(SYSSEL_A::OFI)
     }
     #[doc = "fPLL clock"]
     #[inline(always)]
-    pub fn value2(self) -> &'a mut crate::W<REG> {
-        self.variant(SYSSEL_A::VALUE2)
+    pub fn pll(self) -> &'a mut crate::W<REG> {
+        self.variant(SYSSEL_A::PLL)
     }
 }
 impl R {

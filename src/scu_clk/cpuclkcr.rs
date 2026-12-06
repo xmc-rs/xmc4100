@@ -5,10 +5,10 @@ pub type W = crate::W<CPUCLKCR_SPEC>;
 #[doc = "CPU Clock Divider Enable\n\nValue on reset: 0"]
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum CPUDIV_A {
-    #[doc = "0: fCPU = fSYS"]
-    VALUE1 = 0,
-    #[doc = "1: fCPU = fSYS / 2"]
-    VALUE2 = 1,
+    #[doc = "0: fCPU equals fSYS"]
+    DIV1 = 0,
+    #[doc = "1: fCPU equals fSYS divided by 2"]
+    DIV2 = 1,
 }
 impl From<CPUDIV_A> for bool {
     #[inline(always)]
@@ -23,19 +23,19 @@ impl CPUDIV_R {
     #[inline(always)]
     pub const fn variant(&self) -> CPUDIV_A {
         match self.bits {
-            false => CPUDIV_A::VALUE1,
-            true => CPUDIV_A::VALUE2,
+            false => CPUDIV_A::DIV1,
+            true => CPUDIV_A::DIV2,
         }
     }
-    #[doc = "fCPU = fSYS"]
+    #[doc = "fCPU equals fSYS"]
     #[inline(always)]
-    pub fn is_value1(&self) -> bool {
-        *self == CPUDIV_A::VALUE1
+    pub fn is_div1(&self) -> bool {
+        *self == CPUDIV_A::DIV1
     }
-    #[doc = "fCPU = fSYS / 2"]
+    #[doc = "fCPU equals fSYS divided by 2"]
     #[inline(always)]
-    pub fn is_value2(&self) -> bool {
-        *self == CPUDIV_A::VALUE2
+    pub fn is_div2(&self) -> bool {
+        *self == CPUDIV_A::DIV2
     }
 }
 #[doc = "Field `CPUDIV` writer - CPU Clock Divider Enable"]
@@ -44,15 +44,15 @@ impl<'a, REG> CPUDIV_W<'a, REG>
 where
     REG: crate::Writable + crate::RegisterSpec,
 {
-    #[doc = "fCPU = fSYS"]
+    #[doc = "fCPU equals fSYS"]
     #[inline(always)]
-    pub fn value1(self) -> &'a mut crate::W<REG> {
-        self.variant(CPUDIV_A::VALUE1)
+    pub fn div1(self) -> &'a mut crate::W<REG> {
+        self.variant(CPUDIV_A::DIV1)
     }
-    #[doc = "fCPU = fSYS / 2"]
+    #[doc = "fCPU equals fSYS divided by 2"]
     #[inline(always)]
-    pub fn value2(self) -> &'a mut crate::W<REG> {
-        self.variant(CPUDIV_A::VALUE2)
+    pub fn div2(self) -> &'a mut crate::W<REG> {
+        self.variant(CPUDIV_A::DIV2)
     }
 }
 impl R {

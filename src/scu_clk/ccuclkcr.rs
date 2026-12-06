@@ -5,10 +5,10 @@ pub type W = crate::W<CCUCLKCR_SPEC>;
 #[doc = "CCU Clock Divider Enable\n\nValue on reset: 0"]
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum CCUDIV_A {
-    #[doc = "0: fCCU = fSYS"]
-    VALUE1 = 0,
-    #[doc = "1: fCCU = fSYS / 2"]
-    VALUE2 = 1,
+    #[doc = "0: fCCU equals fSYS"]
+    DIV1 = 0,
+    #[doc = "1: fCCU equals fSYS divided by 2"]
+    DIV2 = 1,
 }
 impl From<CCUDIV_A> for bool {
     #[inline(always)]
@@ -23,19 +23,19 @@ impl CCUDIV_R {
     #[inline(always)]
     pub const fn variant(&self) -> CCUDIV_A {
         match self.bits {
-            false => CCUDIV_A::VALUE1,
-            true => CCUDIV_A::VALUE2,
+            false => CCUDIV_A::DIV1,
+            true => CCUDIV_A::DIV2,
         }
     }
-    #[doc = "fCCU = fSYS"]
+    #[doc = "fCCU equals fSYS"]
     #[inline(always)]
-    pub fn is_value1(&self) -> bool {
-        *self == CCUDIV_A::VALUE1
+    pub fn is_div1(&self) -> bool {
+        *self == CCUDIV_A::DIV1
     }
-    #[doc = "fCCU = fSYS / 2"]
+    #[doc = "fCCU equals fSYS divided by 2"]
     #[inline(always)]
-    pub fn is_value2(&self) -> bool {
-        *self == CCUDIV_A::VALUE2
+    pub fn is_div2(&self) -> bool {
+        *self == CCUDIV_A::DIV2
     }
 }
 #[doc = "Field `CCUDIV` writer - CCU Clock Divider Enable"]
@@ -44,15 +44,15 @@ impl<'a, REG> CCUDIV_W<'a, REG>
 where
     REG: crate::Writable + crate::RegisterSpec,
 {
-    #[doc = "fCCU = fSYS"]
+    #[doc = "fCCU equals fSYS"]
     #[inline(always)]
-    pub fn value1(self) -> &'a mut crate::W<REG> {
-        self.variant(CCUDIV_A::VALUE1)
+    pub fn div1(self) -> &'a mut crate::W<REG> {
+        self.variant(CCUDIV_A::DIV1)
     }
-    #[doc = "fCCU = fSYS / 2"]
+    #[doc = "fCCU equals fSYS divided by 2"]
     #[inline(always)]
-    pub fn value2(self) -> &'a mut crate::W<REG> {
-        self.variant(CCUDIV_A::VALUE2)
+    pub fn div2(self) -> &'a mut crate::W<REG> {
+        self.variant(CCUDIV_A::DIV2)
     }
 }
 impl R {

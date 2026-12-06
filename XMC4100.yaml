@@ -1,0 +1,206 @@
+# svdtools patch for the Infineon XMC4100 SVD.
+#
+# The vendor file is left unchanged. `svd.sh` applies this patch, then runs
+# svd2rust. VADC groups are not collected into one peripheral: VADC_G0 and
+# VADC_G1 each have their own interrupt numbers.
+
+_svd: XMC4100.svd
+
+_delete:
+  - "CAN_MO[1-9]*"
+  - "CCU40_CC4[1-3]"
+  - "CCU41_CC4[1-3]"
+  - "CCU80_CC8[1-3]"
+  - "FCE_KE[1-3]"
+  - "GPDMA0_CH[3-7]"
+  - "HRPWM0_CSG[1-2]"
+  - "HRPWM0_HRC[1-3]"
+  - "USB0_EP[2-6]"
+  - USIC0_CH1
+  - USIC1_CH1
+
+# svd2rust uses derivedFrom as a module name and rejects a `%s` in that
+# string. Copy the register blocks so these arrays are not derivedFrom
+# the renamed prototypes.
+_copy:
+  CCU41_CC40:
+    from: CCU40_CC40
+  USIC1_CH0:
+    from: USIC0_CH0
+
+_modify:
+  _peripherals:
+    CAN_MO0:
+      name: "CAN_MO%s"
+      dim: 64
+      dimIncrement: "0x20"
+      dimIndex: "0-63"
+    CCU40_CC40:
+      name: "CCU40_CC4%s"
+      dim: 4
+      dimIncrement: "0x100"
+      dimIndex: "0-3"
+    CCU41_CC40:
+      name: "CCU41_CC4%s"
+      dim: 4
+      dimIncrement: "0x100"
+      dimIndex: "0-3"
+    CCU80_CC80:
+      name: "CCU80_CC8%s"
+      dim: 4
+      dimIncrement: "0x100"
+      dimIndex: "0-3"
+    FCE_KE0:
+      name: "FCE_KE%s"
+      dim: 4
+      dimIncrement: "0x20"
+      dimIndex: "0-3"
+    GPDMA0_CH2:
+      name: "GPDMA0_CH%s"
+      dim: 6
+      dimIncrement: "0x58"
+      dimIndex: "2-7"
+    HRPWM0_CSG0:
+      name: "HRPWM0_CSG%s"
+      dim: 3
+      dimIncrement: "0x100"
+      dimIndex: "0-2"
+    HRPWM0_HRC0:
+      name: "HRPWM0_HRC%s"
+      dim: 4
+      dimIncrement: "0x100"
+      dimIndex: "0-3"
+    USB0_EP1:
+      name: "USB0_EP%s"
+      dim: 6
+      dimIncrement: "0x20"
+      dimIndex: "1-6"
+    USIC0_CH0:
+      name: "USIC0_CH%s"
+      dim: 2
+      dimIncrement: "0x200"
+      dimIndex: "0-1"
+    USIC1_CH0:
+      name: "USIC1_CH%s"
+      dim: 2
+      dimIncrement: "0x200"
+      dimIndex: "0-1"
+
+# Ports differ (PORT14 has no PDR, PORT3 has one IOCR), so each port stays its
+# own peripheral. Repeated pin fields become arrays.
+"PORT*":
+  OUT:
+    _array:
+      "P*":
+        description: "Output level of this pin"
+  IN:
+    _array:
+      "P*":
+        description: "Input level of this pin"
+  OMR:
+    _array:
+      "PS*":
+        description: "Set this pin"
+      "PR*":
+        description: "Reset this pin"
+  PDISC:
+    _array:
+      "PDIS*":
+        description: "Disable the digital pad on this pin"
+  PPS:
+    _array:
+      "PPS*":
+        description: "Power-save enable for this pin"
+  HWSEL:
+    "HW*":
+      _replace_enum:
+        SoftwareOnly: [0, "Software control only"]
+        Hw0: [1, "HW0 control path can override the software configuration"]
+        Hw1: [2, "HW1 control path can override the software configuration"]
+    _array:
+      "HW*":
+        description: "Hardware select for this pin"
+  _array:
+    "IOCR*":
+      description: "Input/output control"
+      _start_from_zero: true
+      "PC*":
+        _replace_enum:
+          InputTristate: [0, "Input, no internal pull device"]
+          InputPullDown: [1, "Input, internal pull-down"]
+          InputPullUp: [2, "Input, internal pull-up"]
+          InputSampling: [3, "Input, no pull, Pn_OUTx samples the pin"]
+          InputInvertedTristate: [4, "Inverted input, no internal pull device"]
+          InputInvertedPullDown: [5, "Inverted input, internal pull-down"]
+          InputInvertedPullUp: [6, "Inverted input, internal pull-up"]
+          InputInvertedSampling: [7, "Inverted input, no pull, Pn_OUTx samples the pin"]
+          OutputPushPull: [16, "Push-pull general-purpose output"]
+          OutputPushPullAlt1: [17, "Push-pull alternate output function 1"]
+          OutputPushPullAlt2: [18, "Push-pull alternate output function 2"]
+          OutputPushPullAlt3: [19, "Push-pull alternate output function 3"]
+          OutputPushPullAlt4: [20, "Push-pull alternate output function 4"]
+          OutputOpenDrain: [24, "Open-drain general-purpose output"]
+          OutputOpenDrainAlt1: [25, "Open-drain alternate output function 1"]
+          OutputOpenDrainAlt2: [26, "Open-drain alternate output function 2"]
+          OutputOpenDrainAlt3: [27, "Open-drain alternate output function 3"]
+          OutputOpenDrainAlt4: [28, "Open-drain alternate output function 4"]
+      _array:
+        "PC*":
+          description: "Port control for this pin"
+
+"PORT0,PORT1,PORT2,PORT3":
+  _array:
+    "PDR*":
+      description: "Pad driver mode"
+      _start_from_zero: true
+      "PD*":
+        StrongSharpEdge: [0, "Strong driver, sharp edge"]
+        StrongMediumEdge: [1, "Strong driver, medium edge"]
+        StrongSoftEdge: [2, "Strong driver, soft edge"]
+        StrongSlowEdge: [3, "Strong driver, slow edge"]
+        Medium: [4, "Medium driver"]
+        Weak: [7, "Weak driver"]
+      _array:
+        "PD*":
+          description: "Pad driver mode for this pin"
+
+SCU_CLK:
+  SYSCLKCR:
+    SYSSEL:
+      _replace_enum:
+        Ofi: [0, "fOFI clock"]
+        Pll: [1, "fPLL clock"]
+  CPUCLKCR:
+    CPUDIV:
+      _replace_enum:
+        Div1: [0, "fCPU equals fSYS"]
+        Div2: [1, "fCPU equals fSYS divided by 2"]
+  PBCLKCR:
+    PBDIV:
+      _replace_enum:
+        Div1: [0, "fPERIPH equals fCPU"]
+        Div2: [1, "fPERIPH equals fCPU divided by 2"]
+  CCUCLKCR:
+    CCUDIV:
+      _replace_enum:
+        Div1: [0, "fCCU equals fSYS"]
+        Div2: [1, "fCCU equals fSYS divided by 2"]
+
+SCU_OSC:
+  OSCHPCTRL:
+    MODE:
+      _replace_enum:
+        ExternalCrystal: [0, "External crystal mode and external input clock mode"]
+        OscillatorDisabled: [1, "Oscillator disabled, power-saving mode not entered"]
+        ExternalClock: [2, "External input clock mode and oscillator power-saving mode"]
+        OscillatorPowerSave: [3, "Oscillator disabled and power-saving mode entered"]
+
+"USIC0_CH*":
+  CCR:
+    MODE:
+      _replace_enum:
+        Disabled: [0, "The USIC channel is disabled"]
+        Ssc: [1, "The SSC (SPI) protocol is selected"]
+        Asc: [2, "The ASC (UART) protocol is selected"]
+        Iis: [3, "The IIS protocol is selected"]
+        Iic: [4, "The IIC protocol is selected"]

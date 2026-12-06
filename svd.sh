@@ -1,10 +1,10 @@
 #!/bin/bash
-# if ["$1" -eq "-i"]; then
-#     cargo install -f svd2rust
-#     cargo install -f form
-rm -r src/
-svd2rust -i XMC4100.svd --ident-formats-theme legacy
+set -euo pipefail
+
+rm -rf src/
+svdtools patch XMC4100.yaml
+svd2rust -i XMC4100.svd.patched --ident-formats-theme legacy
 mkdir src
 form -i lib.rs -o src/
 cargo fmt
-rm lib.rs
+rm -f lib.rs XMC4100.svd.patched

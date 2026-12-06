@@ -4,15 +4,12 @@ pub struct RegisterBlock {
     out: OUT,
     omr: OMR,
     _reserved2: [u8; 0x08],
-    iocr0: IOCR0,
-    iocr4: IOCR4,
-    iocr8: IOCR8,
-    iocr12: IOCR12,
-    _reserved6: [u8; 0x04],
+    iocr: [IOCR; 4],
+    _reserved3: [u8; 0x04],
     in_: IN,
-    _reserved7: [u8; 0x38],
+    _reserved4: [u8; 0x38],
     pdisc: PDISC,
-    _reserved8: [u8; 0x0c],
+    _reserved5: [u8; 0x0c],
     pps: PPS,
     hwsel: HWSEL,
 }
@@ -27,25 +24,16 @@ impl RegisterBlock {
     pub const fn omr(&self) -> &OMR {
         &self.omr
     }
-    #[doc = "0x10 - Port 14 Input/Output Control Register 0"]
+    #[doc = "0x10..0x20 - Input/output control"]
     #[inline(always)]
-    pub const fn iocr0(&self) -> &IOCR0 {
-        &self.iocr0
+    pub const fn iocr(&self, n: usize) -> &IOCR {
+        &self.iocr[n]
     }
-    #[doc = "0x14 - Port 14 Input/Output Control Register 4"]
+    #[doc = "Iterator for array of:"]
+    #[doc = "0x10..0x20 - Input/output control"]
     #[inline(always)]
-    pub const fn iocr4(&self) -> &IOCR4 {
-        &self.iocr4
-    }
-    #[doc = "0x18 - Port 14 Input/Output Control Register 8"]
-    #[inline(always)]
-    pub const fn iocr8(&self) -> &IOCR8 {
-        &self.iocr8
-    }
-    #[doc = "0x1c - Port 14 Input/Output Control Register 12"]
-    #[inline(always)]
-    pub const fn iocr12(&self) -> &IOCR12 {
-        &self.iocr12
+    pub fn iocr_iter(&self) -> impl Iterator<Item = &IOCR> {
+        self.iocr.iter()
     }
     #[doc = "0x24 - Port 14 Input Register"]
     #[inline(always)]
@@ -76,22 +64,10 @@ pub mod out;
 pub type OMR = crate::Reg<omr::OMR_SPEC>;
 #[doc = "Port 14 Output Modification Register"]
 pub mod omr;
-#[doc = "IOCR0 (rw) register accessor: Port 14 Input/Output Control Register 0\n\nYou can [`read`](crate::Reg::read) this register and get [`iocr0::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`iocr0::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@iocr0`] module"]
-pub type IOCR0 = crate::Reg<iocr0::IOCR0_SPEC>;
-#[doc = "Port 14 Input/Output Control Register 0"]
-pub mod iocr0;
-#[doc = "IOCR4 (rw) register accessor: Port 14 Input/Output Control Register 4\n\nYou can [`read`](crate::Reg::read) this register and get [`iocr4::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`iocr4::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@iocr4`] module"]
-pub type IOCR4 = crate::Reg<iocr4::IOCR4_SPEC>;
-#[doc = "Port 14 Input/Output Control Register 4"]
-pub mod iocr4;
-#[doc = "IOCR8 (rw) register accessor: Port 14 Input/Output Control Register 8\n\nYou can [`read`](crate::Reg::read) this register and get [`iocr8::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`iocr8::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@iocr8`] module"]
-pub type IOCR8 = crate::Reg<iocr8::IOCR8_SPEC>;
-#[doc = "Port 14 Input/Output Control Register 8"]
-pub mod iocr8;
-#[doc = "IOCR12 (rw) register accessor: Port 14 Input/Output Control Register 12\n\nYou can [`read`](crate::Reg::read) this register and get [`iocr12::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`iocr12::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@iocr12`] module"]
-pub type IOCR12 = crate::Reg<iocr12::IOCR12_SPEC>;
-#[doc = "Port 14 Input/Output Control Register 12"]
-pub mod iocr12;
+#[doc = "IOCR (rw) register accessor: Input/output control\n\nYou can [`read`](crate::Reg::read) this register and get [`iocr::R`]. You can [`reset`](crate::Reg::reset), [`write`](crate::Reg::write), [`write_with_zero`](crate::Reg::write_with_zero) this register using [`iocr::W`]. You can also [`modify`](crate::Reg::modify) this register. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@iocr`] module"]
+pub type IOCR = crate::Reg<iocr::IOCR_SPEC>;
+#[doc = "Input/output control"]
+pub mod iocr;
 #[doc = "IN (r) register accessor: Port 14 Input Register\n\nYou can [`read`](crate::Reg::read) this register and get [`in_::R`]. See [API](https://docs.rs/svd2rust/#read--modify--write-api).\n\nFor information about available fields see [`mod@in_`] module"]
 pub type IN = crate::Reg<in_::IN_SPEC>;
 #[doc = "Port 14 Input Register"]

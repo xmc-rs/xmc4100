@@ -13,9 +13,10 @@ All API's and usage (besides what registers exist) are defined by [svd2rust](htt
 
 ```bash
 # Necessary 3rd-party tools
+cargo install svdtools
 cargo install svd2rust
 cargo install form
 rustup component add rustfmt
 
-svd.sh # Generates code from crate and formats to rustfmt
+svd.sh # Patches XMC4100.svd, generates the crate, and formats it
 ```
